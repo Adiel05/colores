@@ -1,0 +1,259 @@
+.color-app-container {
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.harmonies {
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    margin-bottom: 30px;
+
+    .control {
+        margin-bottom: 20px;
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            cursor: pointer;
+        }
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+
+        .card {
+            padding: 30px 20px;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+
+            &:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            }
+
+            span {
+                display: block;
+                font-weight: bold;
+                margin-bottom: 8px;
+                font-size: 14px;
+                color: white;
+                text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            }
+
+            small {
+                font-size: 11px;
+                color: white;
+                text-shadow: 1px 1px 1px rgba(0,0,0,0.5);
+                font-family: monospace;
+            }
+        }
+    }
+}
+
+// Sección de círculos
+.circles-section {
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    color: white;
+
+    h3 {
+        margin-top: 0;
+        text-align: center;
+        font-size: 28px;
+        margin-bottom: 30px;
+    }
+
+    .circles-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 30px;
+        margin-top: 20px;
+    }
+
+    .circle-wrapper {
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        text-align: center;
+        backdrop-filter: blur(10px);
+
+        h4 {
+            font-size: 20px;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .circle-info {
+            margin-bottom: 20px;
+            
+            p {
+                margin: 5px 0;
+                font-size: 14px;
+                opacity: 0.9;
+            }
+        }
+    }
+
+    // Círculo dividido
+    .divided-circle {
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        margin: 20px auto;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease;
+        position: relative;
+        
+        &:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .circle-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            
+            span {
+                font-size: 14px;
+                font-weight: bold;
+            }
+        }
+    }
+
+    // Círculo aleatorio
+    .random-circle {
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        margin: 20px auto;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease;
+        position: relative;
+        animation: pulse 2s infinite;
+        
+        &:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .circle-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            
+            span {
+                font-size: 48px;
+                display: block;
+            }
+            
+            small {
+                font-size: 12px;
+                opacity: 0.9;
+                background: rgba(0, 0, 0, 0.5);
+                padding: 4px 8px;
+                border-radius: 20px;
+            }
+        }
+    }
+
+    @keyframes pulse {
+        0% {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        50% {
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+        100% {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+    }
+
+    // Información de porcentajes
+    .color-percentages {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+        padding: 15px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+
+        .percentage-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            
+            .color-dot {
+                width: 20px;
+                height: 20px;
+                border-radius: 4px;
+                border: 1px solid white;
+            }
+        }
+    }
+
+    // Color actual del círculo aleatorio
+    .current-color {
+        margin-top: 20px;
+        padding: 15px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+        
+        p {
+            margin: 0 0 10px 0;
+            font-weight: bold;
+        }
+        
+        .current-color-box {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            margin: 0 auto 10px;
+            border: 2px solid white;
+            transition: background-color 0.5s ease;
+        }
+        
+        span {
+            font-family: monospace;
+            font-size: 12px;
+            word-break: break-all;
+        }
+    }
+}
+
+// Responsive
+@media (max-width: 900px) {
+    .circles-section .circles-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .divided-circle, .random-circle {
+        width: 250px !important;
+        height: 250px !important;
+    }
+}
